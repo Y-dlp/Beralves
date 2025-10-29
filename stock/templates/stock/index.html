@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-ao">    
+    <style>
+        table{
+            text-align: left;
+            border: inset 4px blue;
+        }
+        tr, th, td{
+            border: solid 2px blue;
+        }
+        .money{
+            text-align: right;
+        }
+    </style>
+    <fieldset>
+        <form method="post">
+            {% csrf_token %}
+            <label for="init_date">Init Date</label>
+            <input type="date" id="init_date" name="init_date" value="{{ init_date }}" required>
+            <label for="final_date">Final Date</label>
+            <input type="date" id="final_date" name="final_date" value="{{ final_date }}" required>
+            <input type="submit" value="search">
+        </form>
+    </fieldset>
+    <table>
+        <tr>
+            <th style="text-align: center;" colspan="3">TAX SIMULATION</th>
+        </tr>
+        <tr>
+            <th colspan="2">Purchase</th>
+            <td class="money">{{ tax0 }}Kz</td>
+        </tr>
+        <tr>
+            <th colspan="2">SELLS</th>
+            <td class="money">{{ tax1 }}Kz</td>
+        </tr>
+        <tr>
+            <th colspan="2">REWARD</th>
+            <td class="money">{{ tax10 }}Kz</td>
+        </tr>
+        <tr>
+            <th colspan="2">EXPENSES</th>
+            <td class="money">{{ expenses }}Kz</td>
+        </tr>
+        <tr>
+            <th colspan="2">In Account</th>
+            <td class="money">{{ money }}Kz</td>
+        </tr>
+        <tr style="text-align: center;">
+            <th>Tax</th>
+            <th>Percent</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <th>II</th>
+            <td class="money">{{ conf.II }}%</td>
+            <td class="money">{{ tax2 }}Kz</td>
+        </tr>
+        <tr>
+            <th>IS</th>
+            <td class="money">{{ conf.IS }}%</td>
+            <td class="money">{{ tax3 }}Kz</td>
+        </tr>
+        <tr>
+            <th>IRT</th>
+            <td class="money">{{ conf.IRT }}%</td>
+            <td class="money">{{ tax4 }}Kz</td>
+        </tr>
+        <tr>
+            <th>IV</th>
+            <td class="money">{{ conf.IV }}%</td>
+            <td class="money">{{ tax5  }}Kz</td>
+        </tr>
+        <tr>
+            <th>EXP</th>
+            <td class="money">{{ conf.EXP }}%</td>
+            <td class="money">{{ tax6 }}Kz</td>
+        </tr>
+        <tr>
+            <th>PP</th>
+            <td class="money">{{ conf.PP }}%</td>
+            <td class="money">{{ tax7 }}Kz</td>
+        </tr>
+        <tr>
+            <th>Manager</th>
+            <td class="money">{{ conf.Manager }}%</td>
+            <td class="money">{{ tax8 }}Kz</td>
+        </tr>
+        <tr>
+            <th>Sellers</th>
+            <td class="money">{{ conf.Sellers }}%</td>
+            <td class="money">{{ tax9 }}Kz</td>
+        </tr>
+    </table>
+    {{ conf }} <br/>
+    {{ init_date }} <br/>
+    {{ final_date }} <br/>
+    {{ dif }} <br/>
+    {{ expenses }} <br/>
+    {{ money }} <br/>
+</html>
